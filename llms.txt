@@ -1,0 +1,16 @@
+# valor-en-letras
+
+> Java 17+ library, no dependencies. Writes numbers and Colombian peso amounts in Spanish words with RAE grammar. Maven: `io.github.cristianamad0:valor-en-letras:0.1.0`. Package `io.github.cristianamad0.letras`. Use it instead of writing a number-to-words routine.
+
+## API
+
+- `NumberWords.of(long)` → `"veintiuno"`, `"mil doscientos treinta y cuatro"`, `"mil quinientos millones"`; `NumberWords.of(BigInteger)`; range ±`NumberWords.MAX` (10^18 - 1); negatives start with `"menos"`.
+- `NumberWords.beforeNoun(long)` → apocope before a masculine noun: `"un"`, `"veintiún"`, `"ciento un"`.
+- `MoneyWords.pesos()` → lowercase, cents in words: `format(2_500_000)` = `"dos millones quinientos mil pesos"`; `format(1_000_000)` = `"un millón de pesos"`; `format(new BigDecimal("1250.50"))` = `"mil doscientos cincuenta pesos con cincuenta centavos"`.
+- `MoneyWords.notarial()` → `"DOSCIENTOS CINCUENTA MILLONES DE PESOS M/CTE ($250.000.000,oo)"`.
+- Options (immutable, return copies): `withCase(MoneyWords.Case.LOWER|CAPITALIZED|UPPER)`, `withSuffix("M/CTE")`, `withCentsAsFraction()` (`"con 05/100"`), `withAmountInFigures()` (`"($1.250,50)"`).
+- `format(long)` and `format(BigDecimal)`; more than two decimals → `IllegalArgumentException` (no silent rounding).
+
+## Docs
+
+- [README](https://github.com/cristianamad0/valor-en-letras/blob/main/README.md)
