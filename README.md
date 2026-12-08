@@ -50,6 +50,12 @@ NumberWords.beforeNoun(21);   // "veintiún"
 - Los negativos empiezan con "menos".
 - Solo género masculino ("veintiún pesos"). Para sustantivos femeninos ("veintiuna personas") abre un issue.
 
+## Seguridad
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/valor-en-letras/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/valor-en-letras)
+
+Cada semana y en cada cambio a `main`, [OpenSSF Scorecard](https://scorecard.dev) revisa las prácticas de seguridad del repositorio: permisos de los workflows, acciones fijadas, dependencias al día y política de seguridad, entre otras. El detalle queda en la pestaña *Security* de GitHub.
+
 ## Contribuir
 
 Mira [CONTRIBUTING.md](CONTRIBUTING.md). Ideas: otras monedas (dólares, euros), género femenino, ordinales ("vigésimo primero").
