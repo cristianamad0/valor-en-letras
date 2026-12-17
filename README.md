@@ -1,6 +1,6 @@
 # valor-en-letras
 
-[![CI](https://github.com/cristianamad0/valor-en-letras/actions/workflows/ci.yml/badge.svg)](https://github.com/cristianamad0/valor-en-letras/actions/workflows/ci.yml) [![Maven Central](https://img.shields.io/maven-central/v/io.github.cristianamad0/valor-en-letras)](https://central.sonatype.com/artifact/io.github.cristianamad0/valor-en-letras) [![Javadoc](https://www.javadoc.io/badge/io.github.cristianamad0/valor-en-letras.svg)](https://www.javadoc.io/doc/io.github.cristianamad0/valor-en-letras)
+[![CI](https://github.com/cristianamad0/valor-en-letras/actions/workflows/ci.yml/badge.svg)](https://github.com/cristianamad0/valor-en-letras/actions/workflows/ci.yml) [![Maven Central](https://img.shields.io/maven-central/v/io.github.cristianamad0/valor-en-letras)](https://central.sonatype.com/artifact/io.github.cristianamad0/valor-en-letras) [![Javadoc](https://www.javadoc.io/badge/io.github.cristianamad0/valor-en-letras.svg)](https://www.javadoc.io/doc/io.github.cristianamad0/valor-en-letras) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18333/badge)](https://www.bestpractices.dev/projects/18333)
 
 Números y montos en **pesos colombianos** escritos en palabras, para facturas, cheques, contratos y escrituras. Java 17+, **sin dependencias**.
 
@@ -55,6 +55,8 @@ NumberWords.beforeNoun(21);   // "veintiún"
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/valor-en-letras/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/valor-en-letras)
 
 Cada semana y en cada cambio a `main`, [OpenSSF Scorecard](https://scorecard.dev) revisa las prácticas de seguridad del repositorio: permisos de los workflows, acciones fijadas, dependencias al día y política de seguridad, entre otras. El detalle queda en la pestaña *Security* de GitHub.
+
+Además, [CodeQL](https://codeql.github.com) revisa el código y los workflows en cada pull request, las acciones están fijadas por SHA y [SECURITY.md](SECURITY.md) explica cómo reportar una vulnerabilidad.
 
 ## Contribuir
 
