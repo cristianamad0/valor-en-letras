@@ -50,6 +50,23 @@ NumberWords.beforeNoun(21);   // "veintiún"
 - Los negativos empiezan con "menos".
 - Solo género masculino ("veintiún pesos"). Para sustantivos femeninos ("veintiuna personas") abre un issue.
 
+## Promesas y cómo se comprueban
+
+Solo aparece aquí lo que una prueba o el build revisa. Las pruebas de propiedades generan miles de casos al azar con una semilla fija, así que si una falla, el mensaje trae el caso y se repite igual.
+
+| Promesa | Cómo se comprueba |
+| --- | --- |
+| Lo que escribe se lee de vuelta al mismo número | `PropiedadesTest` trae un lector de números en palabras escrito aparte y lo aplica a 20.000 números al azar de 1 a 18 cifras, también negativos, con `of` y con `beforeNoun`. |
+| Solo usa palabras en minúscula separadas por un espacio, y `long` y `BigInteger` dan el mismo texto | `PropiedadesTest`, con los mismos números. |
+| En pesos, `1500` y `1500.00` dan el mismo texto, y más de dos decimales se rechaza | `PropiedadesTest`, con montos al azar. |
+| Rechaza los números fuera de rango | `PropiedadesTest`, con números al azar por encima del máximo, positivos y negativos. |
+| No trae dependencias | Se ve en `pom.xml`: la única dependencia es JUnit, y solo para las pruebas. |
+| Funciona en Java 17 y 21 | CI compila y corre todas las pruebas en ambas versiones en cada cambio. |
+| La cobertura no baja | JaCoCo mide líneas y ramas cubiertas; el build falla si quedan por debajo del piso fijado en `pom.xml`. La cifra de cada ejecución aparece en el resumen del job de CI. |
+| Los casos conocidos dan el resultado esperado | 11 pruebas de ejemplo con valores escritos a mano. |
+
+No cubren: las pruebas no revisan la ortografía contra una norma externa; el texto esperado de cada caso de ejemplo se escribió a mano.
+
 ## Seguridad
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cristianamad0/valor-en-letras/badge)](https://scorecard.dev/viewer/?uri=github.com/cristianamad0/valor-en-letras)
@@ -71,3 +88,5 @@ Mira [CONTRIBUTING.md](CONTRIBUTING.md). Ideas: otras monedas (dólares, euros),
 ## English
 
 Numbers and Colombian peso amounts in Spanish words (RAE grammar, long scale, notarial "M/CTE ($2.000.000,oo)" style, cents in words or as a fraction). Java 17+, no dependencies.
+
+What is tested: property-based tests over thousands of random inputs (fixed seed, so any failure can be replayed), plus example tests; CI on Java 17 and 21; a JaCoCo line and branch coverage floor that fails the build if coverage drops. Details in the Spanish table above.
